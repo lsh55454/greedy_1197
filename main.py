@@ -13,31 +13,46 @@ def main():
 
     edges = []  # input list
     X = []      # tree
+    rank = [0 for _ in range(v+1)] # ranks of each vertex
 
     for i in range(e):
         x, y, w = map(int, input().split())
         heapq.heappush(edges, (w, x, y)) # weight is the key
     
-    # the meaningful part of the algorithmimport heapq
+    # the meaningful part of the algorithm
     for edge in edges: # of the increasing order of edges
         heapq.heappop(edges) # pop edge
-        if find(edge[1]) != find(edge[2]):
+        if find(edge[1], arr) != find(edge[2], arr):
             X.append(edge) # (w, x, y)
-            union(edge)
+            union(edge, arr)
     
+    result = 0
     # calculating the result
-    #while the finding node is the root of min-spanning tree
-        #result += w
+    while !X.empty():
+        result += X[0]
+        X.pop(0)
 
     print(result)
 
-def union():
-    heap pop and add
+def union(edge, arr):
+    w, a, b = edge
+    ra = find(a, arr) # the root node
+    rb = find(b, arr)
+    if ra == rb: return # already in the same set
+    if rank(ra) > rank(rb):
+        arr[rb][0] = ra
+    else:
+        arr[ra][0] = rb
+        if rank(ra) == rank(rb): rank(rb) = rank(rb) + 1
 
-def find(x):
-    if arr[x] == x:
+def rank(x, rank): # memoization
+    if rank[x]: return rank[x]
+    return rank(arr[x][0]) + 1
+
+def find(x, arr):
+    if arr[x][0] == x:
         return x
-    return find(x)
+    return find(arr[x][0])
 
 if __name__ == "__main__":
     main()

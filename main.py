@@ -49,7 +49,8 @@ def union(edge, arr):
 def find(x, arr):
     if arr[x][0] == x:
         return x
-    return find(arr[x][0], arr)
+    arr[x][0] = find(arr[x][0], arr) #memoi
+    return arr[x][0]
 
 if __name__ == "__main__":
     main()
